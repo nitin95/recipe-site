@@ -1,0 +1,230 @@
+:root {
+    color-scheme: dark;
+    font-family: "Roboto", "Segoe UI", sans-serif;
+    font-synthesis: none;
+    background: #121416;
+    color: #e2e2e6;
+    --surface: #1a1c1e;
+    --surface-raised: #202427;
+    --surface-high: #292d30;
+    --outline: #41474b;
+    --on-surface-muted: #c1c7cb;
+    --primary: #a6c8ff;
+    --secondary: #b7cbbb;
+    --tertiary: #ffb4a9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 48px 24px;
+    background: #121416;
+    color: #e2e2e6;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.recipe-container,
+.site-container {
+    width: min(100%, 880px);
+    margin: 0 auto;
+}
+
+h1,
+h2 {
+    margin: 0;
+    color: #f2f0f4;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+h1 {
+    margin-bottom: 12px;
+    font-size: 2.75rem;
+}
+
+h2 {
+    margin-bottom: 16px;
+    font-size: 1.5rem;
+}
+
+.description {
+    max-width: 65ch;
+    margin: 0 0 28px;
+    color: var(--on-surface-muted);
+}
+
+.meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    margin: 0 0 32px;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    background: var(--outline);
+}
+
+.meta > div {
+    padding: 16px;
+    background: var(--surface-raised);
+    color: var(--on-surface-muted);
+}
+
+.meta strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #f2f0f4;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.source-citation {
+    margin: -12px 0 32px;
+}
+
+.source-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 10px 18px;
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    background: var(--primary);
+    color: #121416;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.source-button:hover {
+    border-color: #c2d8ff;
+    background: #c2d8ff;
+}
+
+.recipe-sections {
+    display: grid;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.recipe-sections section {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.ingredient-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: left;
+}
+
+.ingredient-table th,
+.ingredient-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--outline);
+    overflow-wrap: anywhere;
+}
+
+.ingredient-table th {
+    color: #f2f0f4;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.ingredient-table td {
+    color: var(--on-surface-muted);
+}
+
+.ingredient-table .ingredient-name {
+    width: 60%;
+}
+
+.ingredient-table .ingredient-amount {
+    width: 40%;
+    color: var(--secondary);
+}
+
+.steps-list {
+    margin: 0;
+    padding-left: 24px;
+}
+
+.steps-list li {
+    padding: 6px 0 6px 4px;
+    color: var(--on-surface-muted);
+}
+
+.steps-list li::marker {
+    color: var(--tertiary);
+    font-weight: 600;
+}
+
+.recipe-list {
+    display: grid;
+    gap: 12px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recipe-list a {
+    display: block;
+    padding: 16px 20px;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    background: var(--surface-raised);
+    color: var(--primary);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.recipe-list a:hover {
+    border-color: var(--primary);
+    background: var(--surface-high);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 28px 16px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .recipe-sections section {
+        padding: 20px 16px;
+    }
+}
+
+@media (min-width: 1025px) {
+    .recipe-sections {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
